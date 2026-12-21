@@ -18,5 +18,5 @@ package uk.gov.hmrc.senioraccountingofficerregistration.models
 
 enum EmailTemplate(val templateId: String) {
   case RegistrationConfirmationEnglish         extends EmailTemplate("dsao_registration_confirmation")
-  case RegistrationConfirmationEnglishAndWelsh extends EmailTemplate("dsao_registration_confirmation_welsh")
+  case RegistrationConfirmationEnglishAndWelsh extends EmailTemplate("dsao_registration_confirmation_cy")
 }

@@ -173,7 +173,7 @@ class RegistrationOrchestrationISpec
       entries(Dps).head.item.data.etmpResponse shouldBe Some(accepted)
       entries(TaxEnrolments).head.item.data.etmpResponse shouldBe Some(accepted)
       entries(Email) should have size 2
-      entries(Email).forall(_.item.email.get.templateId == "dsao_registration_confirmation_welsh") shouldBe true
+      entries(Email).forall(_.item.email.get.templateId == "dsao_registration_confirmation_cy") shouldBe true
       entries(Audit) should have size 1
       entries(Email).foreach(_.status shouldBe ProcessingStatus.ToDo)
     }
