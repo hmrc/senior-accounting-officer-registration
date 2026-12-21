@@ -145,7 +145,7 @@ class SignUpServiceSpec extends AnyWordSpec with Matchers with ScalaFutures with
           )
         )
       verify(fixture.emailService).sendEmail(
-        ArgumentMatchers.eq(EmailTemplate.RegistrationConfirmation),
+        ArgumentMatchers.eq(EmailTemplate.RegistrationConfirmationEnglish),
         ArgumentMatchers.eq(signUpRequest),
         ArgumentMatchers.eq(etmpSuccessResponse)
       )(using anyArg[HeaderCarrier])

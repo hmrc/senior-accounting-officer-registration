@@ -49,7 +49,7 @@ class TestOnlyEmailController @Inject() (
 
     emailService
       .sendEmail(
-        EmailTemplate.RegistrationConfirmation,
+        EmailTemplate.RegistrationConfirmationEnglish,
         signUpRequest(email, recipientName),
         EtmpSuccessResponse(Success(processingDate = "2026-01-01T00:00:00Z", dsaoIdNumber = testReferenceId))
       )
@@ -58,7 +58,7 @@ class TestOnlyEmailController @Inject() (
           Json.obj(
             "sentTo"     -> email,
             "name"       -> recipientName,
-            "templateId" -> EmailTemplate.RegistrationConfirmation.templateId
+            "templateId" -> EmailTemplate.RegistrationConfirmationEnglish.templateId
           )
         )
       )

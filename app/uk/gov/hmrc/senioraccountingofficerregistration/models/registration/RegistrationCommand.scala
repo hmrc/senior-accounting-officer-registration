@@ -18,6 +18,7 @@ package uk.gov.hmrc.senioraccountingofficerregistration.models.registration
 
 import play.api.libs.json.{Format, Json, OFormat}
 import uk.gov.hmrc.mongo.play.json.formats.MongoJavatimeFormats
+import uk.gov.hmrc.senioraccountingofficerregistration.models.requests.SignUpLanguage.*
 import uk.gov.hmrc.senioraccountingofficerregistration.models.{EmailRequest, EmailTemplate}
 
 import java.time.format.DateTimeFormatter
@@ -64,13 +65,18 @@ final case class RegistrationCommand(
             .replaceFirst("AM$", "am")
             .replaceFirst("PM$", "pm")
 
+          val template = data.request.language match {
+            case English => EmailTemplate.RegistrationConfirmationEnglish
+            case Welsh   => EmailTemplate.RegistrationConfirmationEnglishAndWelsh
+          }
+
           val emails = data.request.contacts.value.map { contact =>
             next(
               Email,
               Some(
                 EmailRequest(
                   Seq(contact.email.value),
-                  EmailTemplate.RegistrationConfirmation.templateId,
+                  template.templateId,
                   Map(
                     "recipientName"     -> contact.name.value,
                     "companyName"       -> data.request.nominatedCompany.name.value,

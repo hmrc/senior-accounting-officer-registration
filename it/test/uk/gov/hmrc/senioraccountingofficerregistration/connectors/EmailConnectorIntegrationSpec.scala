@@ -77,7 +77,7 @@ class EmailConnectorIntegrationSpec
     "post the email request to the HMRC email endpoint" in {
       val request = EmailRequest(
         to = Seq("contact1@example.com"),
-        templateId = EmailTemplate.RegistrationConfirmation.templateId,
+        templateId = EmailTemplate.RegistrationConfirmationEnglish.templateId,
         parameters = Map(
           "recipientName" -> "contact 1"
         )
@@ -106,7 +106,7 @@ class EmailConnectorIntegrationSpec
       val request =
         EmailRequest(
           to = Seq("contact1@example.com"),
-          templateId = EmailTemplate.RegistrationConfirmation.templateId,
+          templateId = EmailTemplate.RegistrationConfirmationEnglish.templateId,
           parameters = Map.empty
         )
 

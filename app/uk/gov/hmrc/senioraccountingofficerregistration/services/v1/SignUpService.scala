@@ -72,7 +72,7 @@ class SignUpService @Inject() (
       auditService.auditSubscriptionSubmitted(signUpRequest, accepted.response, auditData)
 
       emailService.sendEmail(
-        EmailTemplate.RegistrationConfirmation,
+        EmailTemplate.RegistrationConfirmationEnglish,
         signUpRequest,
         accepted.response
       )

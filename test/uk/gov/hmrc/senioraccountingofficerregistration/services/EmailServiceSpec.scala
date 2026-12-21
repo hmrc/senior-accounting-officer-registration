@@ -78,7 +78,7 @@ class EmailServiceSpec extends AnyWordSpec with Matchers with ScalaFutures with 
 
       emailService
         .sendEmail(
-          EmailTemplate.RegistrationConfirmation,
+          EmailTemplate.RegistrationConfirmationEnglish,
           signUpRequest,
           etmpSuccessResponse
         )
@@ -88,7 +88,7 @@ class EmailServiceSpec extends AnyWordSpec with Matchers with ScalaFutures with 
       requestCaptor.getAllValues.asScala.toSeq shouldBe Seq(
         EmailRequest(
           to = Seq("contact1@example.com"),
-          templateId = EmailTemplate.RegistrationConfirmation.templateId,
+          templateId = EmailTemplate.RegistrationConfirmationEnglish.templateId,
           parameters = Map(
             "recipientName"     -> "contact 1",
             "companyName"       -> "example company",
@@ -98,7 +98,7 @@ class EmailServiceSpec extends AnyWordSpec with Matchers with ScalaFutures with 
         ),
         EmailRequest(
           to = Seq("contact2@example.com"),
-          templateId = EmailTemplate.RegistrationConfirmation.templateId,
+          templateId = EmailTemplate.RegistrationConfirmationEnglish.templateId,
           parameters = Map(
             "recipientName"     -> "contact 2",
             "companyName"       -> "example company",
@@ -116,7 +116,7 @@ class EmailServiceSpec extends AnyWordSpec with Matchers with ScalaFutures with 
       val (result, logs) = withEmailServiceLogs {
         emailService
           .sendEmail(
-            EmailTemplate.RegistrationConfirmation,
+            EmailTemplate.RegistrationConfirmationEnglish,
             generateSignUpRequest(seed = 1),
             generateEtmpSuccessResponse(seed = 4)
           )(using headerCarrier)
@@ -133,7 +133,7 @@ class EmailServiceSpec extends AnyWordSpec with Matchers with ScalaFutures with 
       val (result, logs) = withEmailServiceLogs {
         emailService
           .sendEmail(
-            EmailTemplate.RegistrationConfirmation,
+            EmailTemplate.RegistrationConfirmationEnglish,
             generateSignUpRequest(seed = 1),
             generateEtmpSuccessResponse(seed = 4)
           )
@@ -151,7 +151,7 @@ class EmailServiceSpec extends AnyWordSpec with Matchers with ScalaFutures with 
       val (result, logs) = withEmailServiceLogs {
         emailService
           .sendEmail(
-            EmailTemplate.RegistrationConfirmation,
+            EmailTemplate.RegistrationConfirmationEnglish,
             generateSignUpRequest(seed = 1),
             generateEtmpSuccessResponse(seed = 4)
           )(using headerCarrier)
@@ -171,7 +171,7 @@ class EmailServiceSpec extends AnyWordSpec with Matchers with ScalaFutures with 
       val (result, logs) = withEmailServiceLogs {
         emailService
           .sendEmail(
-            EmailTemplate.RegistrationConfirmation,
+            EmailTemplate.RegistrationConfirmationEnglish,
             generateSignUpRequest(seed = 1),
             generateEtmpSuccessResponse(seed = 4)
           )(using headerCarrier)
@@ -189,7 +189,7 @@ class EmailServiceSpec extends AnyWordSpec with Matchers with ScalaFutures with 
 
       emailService
         .sendEmail(
-          EmailTemplate.RegistrationConfirmation,
+          EmailTemplate.RegistrationConfirmationEnglish,
           generateSignUpRequest(seed = 1),
           generateEtmpSuccessResponse(seed = 4)
         )
@@ -211,7 +211,7 @@ class EmailServiceSpec extends AnyWordSpec with Matchers with ScalaFutures with 
 
       emailService
         .sendEmail(
-          EmailTemplate.RegistrationConfirmation,
+          EmailTemplate.RegistrationConfirmationEnglish,
           signUpRequest,
           etmpSuccessResponse
         )

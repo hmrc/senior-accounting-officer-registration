@@ -22,6 +22,7 @@ final case class SignUpRequest(
     etmpSafeId: EtmpSafeId,
     nominatedCompany: NominatedCompany,
     contacts: Contacts,
+    language: SignUpLanguage = SignUpLanguage.English,
     idempotencyKey: Option[String] = None
 )
 
