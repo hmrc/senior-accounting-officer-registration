@@ -75,7 +75,7 @@ class RegistrationOperations @Inject() (
     etmp: EtmpSubscriptionConnector,
     dps: DpsConnector,
     taxEnrolments: TaxEnrolmentsConnector,
-    email: EmailConnector,
+    emailConnector: EmailConnector,
     audit: AuditConnector,
     clock: Clock
 )(using ExecutionContext) {
@@ -119,7 +119,7 @@ class RegistrationOperations @Inject() (
               command.copy(data = data.copy(authorization = None, completedAt = Some(clock.instant())))
             }
         case Email =>
-          email.postEmail(required(command.email, "email")).map { response =>
+          emailConnector.postEmail(required(command.email, "email")).map { response =>
             check(response, expectedEmailStatus, command.step)
             command
           }

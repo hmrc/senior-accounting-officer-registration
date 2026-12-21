@@ -44,6 +44,7 @@ import java.util.UUID
 import java.util.concurrent.atomic.AtomicLong
 import scala.concurrent.{ExecutionContext, Future}
 import uk.gov.hmrc.http.HeaderCarrier
+import uk.gov.hmrc.senioraccountingofficerregistration.models.requests.SignUpLanguage
 
 class RegistrationOrchestrationISpec
     extends AnyWordSpec
@@ -150,12 +151,29 @@ class RegistrationOrchestrationISpec
   }
 
   "Durable registration" should {
-    "persist success, copy ETMP output and independently schedule confirmations" in {
+    "persist success, copy ETMP output and independently schedule confirmations with english emails" in {
       blockingSteps()
       contentAsJson(service.status("user", "key")) shouldBe Json.obj("subscriptionId" -> accepted.success.dsaoIdNumber)
       entries(Dps).head.item.data.etmpResponse shouldBe Some(accepted)
       entries(TaxEnrolments).head.item.data.etmpResponse shouldBe Some(accepted)
       entries(Email) should have size 2
+      entries(Email).forall(_.item.email.get.templateId == "dsao_registration_confirmation") shouldBe true
+      entries(Audit) should have size 1
+      entries(Email).foreach(_.status shouldBe ProcessingStatus.ToDo)
+    }
+
+    "persist success, copy ETMP output and independently schedule confirmations with welsh emails" in {
+      status(
+        service.submit("user", false, "correlation", request.copy(language = SignUpLanguage.Welsh), None, auditData)
+      ) shouldBe ACCEPTED
+      run(Etmp)
+      run(Dps)
+      run(TaxEnrolments)
+      contentAsJson(service.status("user", "key")) shouldBe Json.obj("subscriptionId" -> accepted.success.dsaoIdNumber)
+      entries(Dps).head.item.data.etmpResponse shouldBe Some(accepted)
+      entries(TaxEnrolments).head.item.data.etmpResponse shouldBe Some(accepted)
+      entries(Email) should have size 2
+      entries(Email).forall(_.item.email.get.templateId == "dsao_registration_confirmation_welsh") shouldBe true
       entries(Audit) should have size 1
       entries(Email).foreach(_.status shouldBe ProcessingStatus.ToDo)
     }
@@ -201,7 +219,9 @@ class RegistrationOrchestrationISpec
     }
 
     "schedule each retry delay and fail after exactly five attempts" in {
-      doReturn(Future.failed(RegistrationFailures.response(SERVICE_UNAVAILABLE, RegistrationStep.Etmp))).when(operations).execute(any())(using any())
+      doReturn(Future.failed(RegistrationFailures.response(SERVICE_UNAVAILABLE, RegistrationStep.Etmp)))
+        .when(operations)
+        .execute(any())(using any())
       submit()
       Seq(60L, 300L, 900L, 3600L).zipWithIndex.foreach { (delay, index) =>
         run(Etmp)
@@ -226,7 +246,9 @@ class RegistrationOrchestrationISpec
       submit()
       run(Etmp)
       run(Dps)
-      doReturn(Future.failed(RegistrationFailures.response(UNAUTHORIZED, RegistrationStep.TaxEnrolments))).when(operations).execute(any())(using any())
+      doReturn(Future.failed(RegistrationFailures.response(UNAUTHORIZED, RegistrationStep.TaxEnrolments)))
+        .when(operations)
+        .execute(any())(using any())
       run(TaxEnrolments)
       status(service.status("user", "key")) shouldBe INTERNAL_SERVER_ERROR
       entries(Email) shouldBe empty
@@ -315,6 +337,7 @@ class RegistrationOrchestrationISpec
       run(TaxEnrolments)
       entries(Audit) should have size 1
       entries(Email) should have size 2
+      entries(Email).forall(x => x.item.email.get.templateId == "dsao_registration_confirmation") shouldBe true
       status(service.status("user", "key")) shouldBe OK
       verifyNoInteractions(operations)
     }
@@ -369,7 +392,9 @@ class RegistrationOrchestrationISpec
 
     "recover a transient failure without passing its error to successor commands" in {
       submit()
-      doReturn(Future.failed(RegistrationFailures.response(SERVICE_UNAVAILABLE, RegistrationStep.Etmp))).when(operations).execute(any())(using any())
+      doReturn(Future.failed(RegistrationFailures.response(SERVICE_UNAVAILABLE, RegistrationStep.Etmp)))
+        .when(operations)
+        .execute(any())(using any())
       run(Etmp); clock.advance(61)
       when(operations.execute(any())(using any())).thenAnswer { invocation =>
         val command = invocation.getArgument[RegistrationCommand](0)
