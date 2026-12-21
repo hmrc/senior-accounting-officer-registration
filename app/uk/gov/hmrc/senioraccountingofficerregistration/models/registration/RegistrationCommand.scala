@@ -18,12 +18,12 @@ package uk.gov.hmrc.senioraccountingofficerregistration.models.registration
 
 import play.api.libs.json.{Format, Json, OFormat}
 import uk.gov.hmrc.mongo.play.json.formats.MongoJavatimeFormats
+import uk.gov.hmrc.senioraccountingofficerregistration.models.requests.SignUpLanguage.*
 import uk.gov.hmrc.senioraccountingofficerregistration.models.{EmailRequest, EmailTemplate}
 
 import java.time.format.DateTimeFormatter
 import java.time.{Instant, ZoneId}
 import java.util.Locale
-import uk.gov.hmrc.senioraccountingofficerregistration.models.requests.SignUpLanguage.*
 
 final case class RegistrationCommand(
     commandKey: String,
